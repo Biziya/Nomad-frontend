@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
 
 type Me = { name: string; account: string; domain: string; verifiedAt: string }
 
@@ -83,6 +82,7 @@ export function UserCard({
           <dd className="access-level">
             <select
               id="access-level"
+              title="Change access level"
               value={role}
               onChange={(e) => {
                 e.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover()
@@ -93,7 +93,6 @@ export function UserCard({
                 <option key={r}>{r}</option>
               ))}
             </select>
-            <ChevronDown aria-hidden="true" />
           </dd>
           <dt>Last verified</dt>
           <dd>{verified}</dd>
