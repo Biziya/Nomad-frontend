@@ -1,0 +1,12 @@
+node_modules/
+dist/
+src/shifts.json
+.env
+.env.local
+.env.*.local
+.vs/
+/*.png
+browse-*.log
+browse-audit.jsonl
+chromium-profile
+team-check.xlsx
