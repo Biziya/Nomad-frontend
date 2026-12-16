@@ -6,7 +6,6 @@ import { useMemo, useState, useRef, useEffect } from 'react'
 import { Sidebar, Header } from './components/Layout'
 import { SettingsPage, AddCodeDialog } from './settings/SettingsPage'
 import { HelpDialog } from './components/HelpDialog'
-import { Modal } from './components/Modal'
 import { HistoryControls } from './components/HistoryControls'
 import { RefreshDialog } from './components/RefreshDialog'
 import { ScheduleToolbar } from './schedule/ScheduleToolbar'
@@ -19,10 +18,10 @@ import { useHistory } from './shared/useHistory'
 import { useWorkerDrag } from './team/useWorkerDrag'
 import { useRange } from './schedule/useRange'
 import { validateSchedule } from './schedule/rules'
-import { ManageTeam } from './team/ManageTeam'
-import { editMessage, RosterDialog, type EditTarget } from './team/RosterEditor'
-import { DropList, TransferDialog, type Transfer } from './team/TransferPrompts'
-import { moveWorker, loadRoster, mergeRoster, type Roster } from './team/team'
+import type { EditTarget } from './team/RosterEditor'
+import type { Transfer } from './team/TransferPrompts'
+import { TeamDialogs } from './team/TeamDialogs'
+import { loadRoster, type Roster } from './team/team'
 import { codes, sampleRoster, type Entry } from './data'
 import { usePreviewRole } from './app/usePreviewRole'
 import { useSettingsPage } from './app/useSettingsPage'
@@ -262,53 +261,22 @@ function Workspace({ store }: { store: BrowserStore }) {
           confirm={() => refreshData(true)}
         />
       )}
-      {manager && !managingTeam && (
-        <DropList drag={drag} teams={roster.teams} />
-      )}
-      {manager && transfer && (
-        <TransferDialog
-          transfer={transfer}
-          cancel={() => setPendingTransfer(null)}
-          accept={() => {
-            if (
-              updateRoster(
-                moveWorker(roster, transfer.worker.id, transfer.unit),
-                'Worker moved.',
-                'worker move',
-              )
-            )
-              setPendingTransfer(null)
-          }}
-        />
-      )}
-      {manager && managingTeam && (
-        <Modal title="Manage team" close={() => setManagingTeam(false)}>
-          <ManageTeam
-            key={directoryRevision}
-            notify={notify}
-            controls={controls}
-            drag={drag}
-            roster={roster}
-            edit={setEditTarget}
-            current={selected.length === 1 ? selected[0] : ''}
-            apply={(batch, message) => {
-              if (updateRoster(mergeRoster(roster, batch), message)) {
-                if (batch.workers.length === 1)
-                  setSelectedDepartments([batch.workers[0].department])
-                if (batch.workers.length) setManagingTeam(false)
-                return true
-              }
-              return false
-            }}
-          />
-        </Modal>
-      )}
-      {manager && target && (
-        <RosterDialog
+      {manager && (
+        <TeamDialogs
           roster={roster}
+          drag={drag}
+          notify={notify}
+          controls={controls}
+          current={selected.length === 1 ? selected[0] : ''}
+          revision={directoryRevision}
+          managing={managingTeam}
+          setManaging={setManagingTeam}
+          transfer={transfer}
+          setTransfer={setPendingTransfer}
           target={target}
-          apply={(next) => updateRoster(next, editMessage(target))}
-          close={() => setEditTarget(null)}
+          setTarget={setEditTarget}
+          updateRoster={updateRoster}
+          showDepartment={(name) => setSelectedDepartments([name])}
         />
       )}
       {help && (
