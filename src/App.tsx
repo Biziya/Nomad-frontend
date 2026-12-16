@@ -156,7 +156,12 @@ function Workspace({ store }: { store: BrowserStore }) {
       return
     const step = editHistory.travel(forward)
     if (!step) return
-    notify('info', forward ? 'Changes restored.' : 'Changes undone.')
+    const what = step.label.charAt(0).toUpperCase() + step.label.slice(1)
+    notify(
+      'success',
+      what + (forward ? ' restored.' : ' undone.'),
+      forward ? 'Redone' : 'Undone',
+    )
     if (step.managerOnly) {
       refreshDirectory((n) => n + 1)
       setSearchQuery('')

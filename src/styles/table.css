@@ -161,6 +161,15 @@
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
   }
+  /* Unassigned days show a faint dot, so blank cells read as "no shift". */
+  .schedule td:not(.weekend, .today) > button:empty {
+    background: #fbfcfd;
+  }
+  .schedule td > button:empty::after {
+    @apply size-[3px] rounded-full;
+    content: '';
+    background: #c5ced8;
+  }
   tbody tr:hover .name,
   tbody tr:hover .phone,
   tbody tr:hover .reg {

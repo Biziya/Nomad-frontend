@@ -116,8 +116,9 @@ export function ManageTeam({
                     check(await readSheet(file, 1))
                   } catch {
                     notify(
-                      'warning',
-                      'We couldn’t open this file. Try another .xlsx file.',
+                      'error',
+                      'Try another .xlsx file.',
+                      'Couldn’t open this file',
                     )
                   } finally {
                     setLoading(false)

@@ -6,6 +6,7 @@
 @import './styles/table.css';
 @import './styles/dialogs.css';
 @import './styles/team.css';
+@import './styles/actions.css';
 
 @source not './shifts.json';
 
