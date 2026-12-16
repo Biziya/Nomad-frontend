@@ -142,7 +142,6 @@
   dialog:has(.guide) {
     width: min(490px, 94vw);
   }
-  #account dl,
   .guide dl div {
     @apply grid gap-3 text-[13px];
     grid-template-columns: auto 1fr;
@@ -153,7 +152,6 @@
   dd {
     @apply m-0 text-right wrap-anywhere;
   }
-  #account select,
   form select {
     @apply static opacity-100 bg-white rounded-[8px] p-[9px];
     border: 1px solid #d9e0e6;
