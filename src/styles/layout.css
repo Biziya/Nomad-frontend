@@ -60,11 +60,46 @@
 
   /* Account and selection controls */
   #account {
-    @apply fixed m-0 text-inherit p-[18px] rounded-[12px];
+    @apply fixed m-0 text-inherit p-5 rounded-[14px];
     inset: 66px 26px auto auto;
-    width: min(300px, 92vw);
+    width: min(320px, 92vw);
     border: 1px solid var(--color-line);
     box-shadow: 0 8px 30px #20334520;
+  }
+  .user-head {
+    @apply flex items-center gap-4 pb-4 text-[19px];
+    border-bottom: 1px solid var(--color-line);
+  }
+  .user-avatar {
+    @apply grid size-[54px] flex-none place-items-center rounded-full text-[19px] font-bold text-white;
+    background: #2ecc7a;
+  }
+  #account dl {
+    @apply mt-4 grid items-center gap-x-4 gap-y-3.5 text-[13px];
+    grid-template-columns: auto 1fr;
+  }
+  #account dd {
+    color: #1f2a35;
+  }
+  .access-level {
+    @apply relative;
+  }
+  .access-level select {
+    @apply static w-full cursor-pointer appearance-none rounded-[6px] py-0.5 pr-[22px] pl-1 text-right opacity-100;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .access-level select:hover {
+    background: #edf1f4;
+  }
+  .access-level select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+  .access-level svg {
+    @apply pointer-events-none absolute top-1/2 right-1 size-3.5 -translate-y-1/2 text-muted;
   }
 
   .schedule td button[aria-pressed='true'] {
