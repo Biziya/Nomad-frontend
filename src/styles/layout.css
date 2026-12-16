@@ -60,32 +60,37 @@
 
   /* Account and selection controls */
   #account {
-    @apply fixed m-0 text-inherit p-5 rounded-[14px];
+    @apply fixed m-0 text-inherit p-6 rounded-[14px];
     inset: 66px 26px auto auto;
-    width: min(320px, 92vw);
-    border: 1px solid var(--color-line);
-    box-shadow: 0 8px 30px #20334520;
+    width: min(330px, 92vw);
+    border: 1px solid #e8ecef;
+    box-shadow: 0 10px 32px #2033451a;
   }
   .user-head {
-    @apply flex items-center gap-4 pb-4 text-[19px];
-    border-bottom: 1px solid var(--color-line);
+    @apply flex items-center gap-4 pb-5 text-[20px] font-semibold;
+    color: #1f2933;
+    border-bottom: 1px solid #edf0f2;
   }
   .user-avatar {
-    @apply grid size-[54px] flex-none place-items-center rounded-full text-[19px] font-bold text-white;
-    background: #2ecc7a;
+    @apply grid size-14 flex-none place-items-center rounded-full text-[20px] font-bold text-white;
+    background: #2fc97a;
   }
   #account dl {
-    @apply mt-4 grid items-center gap-x-4 gap-y-3.5 text-[13px];
+    @apply mt-2 grid items-center gap-x-4 text-[14px];
     grid-template-columns: auto 1fr;
+    grid-auto-rows: 36px;
+  }
+  #account dt {
+    color: #6b7785;
   }
   #account dd {
-    color: #1f2a35;
-  }
-  .access-level {
-    @apply relative;
+    color: #1f2933;
   }
   .access-level select {
-    @apply static w-full cursor-pointer appearance-none rounded-[6px] py-0.5 pr-[22px] pl-1 text-right opacity-100;
+    @apply static inline-block cursor-pointer appearance-none rounded-[6px] text-right opacity-100;
+    field-sizing: content;
+    padding: 2px 6px;
+    margin-right: -6px;
     background: transparent;
     border: 0;
     color: inherit;
@@ -97,9 +102,6 @@
   .access-level select:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 1px;
-  }
-  .access-level svg {
-    @apply pointer-events-none absolute top-1/2 right-1 size-3.5 -translate-y-1/2 text-muted;
   }
 
   .schedule td button[aria-pressed='true'] {
