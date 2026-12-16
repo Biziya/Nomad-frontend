@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Eraser, Tags, Users, X } from 'lucide-react'
 
+/** The action bar above the grid. Keeps its height so the table never jumps. */
 export function SelectionBar({
   guest,
   controls,
@@ -21,35 +22,38 @@ export function SelectionBar({
   deselect: () => void
 }) {
   return (
-    <div className="line mb-2 min-h-9 flex-wrap text-[13px]">
-      <div className="actions">
+    <div className="line mb-2 min-h-10 flex-wrap gap-y-2 text-[13px]">
+      <div className="actions gap-3">
         {!guest && controls}
-        <span className="flex items-center gap-2 px-2 font-medium text-muted">
+        <span className="flex items-center gap-1.5 font-medium text-muted">
           <Users className="size-4" />
           {employees} {employees === 1 ? 'employee' : 'employees'}
         </span>
       </div>
       {guest ? (
-        <span className="text-muted">Guest · View only</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-muted">
+          Guest · View only
+        </span>
       ) : (
         selecting && (
-          <div className="actions">
-            <span className="mr-1 rounded-full bg-emerald-50 px-3 py-1 font-semibold text-primary">
-              {count} selected
+          <div
+            className="selection-actions"
+            role="toolbar"
+            aria-label="Selected cells"
+          >
+            <span className="selection-count">
+              {count} {count === 1 ? 'cell' : 'cells'} selected
             </span>
-            <button className="primary h-8" onClick={edit}>
-              <Tags className="size-4" /> Assign code
+            <button className="action-button primary-action" onClick={edit}>
+              <Tags /> Assign code
+            </button>
+            <button className="action-button danger-action" onClick={clear}>
+              <Eraser /> Clear
             </button>
             <button
-              className="control h-8 font-semibold text-error hover:border-red-300 hover:bg-red-50"
-              onClick={clear}
-            >
-              <Eraser className="text-inherit" /> Clear
-            </button>
-            <button
-              className="size-8 rounded-lg text-muted hover:bg-slate-100"
+              className="icon-button"
               aria-label="Deselect"
-              title="Deselect"
+              title="Deselect (Esc)"
               onClick={deselect}
             >
               <X />

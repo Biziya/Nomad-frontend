@@ -17,9 +17,17 @@ export function usePreviewRole(notify: Notify) {
   function choose(next: string) {
     try {
       sessionStorage.setItem(KEY, next)
-      notify('info', 'Switched to ' + next + ' view.')
+      notify(
+        'success',
+        'You’re now seeing the ' + next + ' view.',
+        'View changed',
+      )
     } catch {
-      notify('warning', 'Access preview will reset when you reload.')
+      notify(
+        'warning',
+        'This view will reset when you reload the page.',
+        'View not remembered',
+      )
     }
     setRole(next)
   }
